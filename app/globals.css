@@ -1,26 +1,204 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ═══════════════════════════════════════════════════════
+   TAILWIND v4 THEME — all design tokens live here
+═══════════════════════════════════════════════════════ */
+@theme {
+  /* ── Fonts ── */
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+  --font-family-display: "Playfair Display", Georgia, serif;
+  --font-family-sans: "Hanken Grotesk", system-ui, sans-serif;
+
+  /* ── Brand Colors ── */
+  --color-primary: #002616;
+  --color-primary-container: #0e3d29;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #7aa88e;
+  --color-inverse-primary: #a1d1b5;
+
+  /* ── Secondary (terracotta) ── */
+  --color-secondary: #9e422d;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #fe8b71;
+  --color-on-secondary-container: #742411;
+
+  /* ── Tertiary (olive/sage) ── */
+  --color-tertiary: #1e2300;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #323900;
+  --color-on-tertiary-container: #98a62f;
+
+  /* ── Surfaces (warm parchment scale) ── */
+  --color-background: #fcf9f2;
+  --color-surface: #fcf9f2;
+  --color-surface-bright: #fcf9f2;
+  --color-surface-dim: #dcdad3;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f6f3ec;
+  --color-surface-container: #f1eee7;
+  --color-surface-container-high: #ebe8e1;
+  --color-surface-container-highest: #e5e2db;
+  --color-surface-variant: #e5e2db;
+
+  /* ── Text ── */
+  --color-on-surface: #1c1c18;
+  --color-on-surface-variant: #414943;
+  --color-on-background: #1c1c18;
+  --color-inverse-surface: #31312c;
+  --color-inverse-on-surface: #f3f0e9;
+
+  /* ── Borders ── */
+  --color-outline: #717973;
+  --color-outline-variant: #c1c9c1;
+
+  /* ── Brand Accents ── */
+  --color-gold-leaf: #D4AF37;
+  --color-coffee-bean: #3C2A21;
+  --color-cream-white: #FFFFFF;
+  --color-surface-tint: #3b6750;
+
+  /* ── Error ── */
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+
+  /* ── Font Sizes ── */
+  --font-size-display-2xl: 80px;
+  --font-size-display-xl: 64px;
+  --font-size-display-lg: 52px;
+  --font-size-display-md: 40px;
+  --font-size-headline-lg: 36px;
+  --font-size-headline-md: 28px;
+  --font-size-headline-sm: 22px;
+  --font-size-body-xl: 20px;
+  --font-size-body-lg: 18px;
+  --font-size-body-md: 16px;
+  --font-size-label-lg: 15px;
+  --font-size-label-md: 14px;
+  --font-size-label-sm: 12px;
+
+  /* ── Border Radius ── */
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-3xl: 48px;
+  --radius-full: 9999px;
+
+  /* ── Shadows ── */
+  --shadow-product: rgba(0,0,0,0.22) 3px 5px 30px 0px;
+  --shadow-soft: 0 4px 32px rgba(0,0,0,0.08);
+  --shadow-card: 0 2px 16px rgba(14,61,41,0.06), 0 8px 32px rgba(0,0,0,0.04);
+  --shadow-card-hover: 0 8px 40px rgba(14,61,41,0.12), 0 16px 48px rgba(0,0,0,0.08);
+  --shadow-glass: 0 8px 32px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.4);
+  --shadow-gold: 0 4px 24px rgba(212,175,55,0.25);
+  --shadow-gold-lg: 0 8px 40px rgba(212,175,55,0.35);
+
+  /* ── Spacing ── */
+  --spacing-section: 120px;
+  --spacing-section-sm: 80px;
+  --spacing-gutter: 24px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ═══════════════════════════════════════════════════════
+   BASE RESET
+═══════════════════════════════════════════════════════ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Hanken Grotesk", system-ui, sans-serif;
+  background-color: #fcf9f2;
+  color: #1c1c18;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(212, 175, 55, 0.25);
+  color: #002616;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #fcf9f2; }
+::-webkit-scrollbar-thumb { background: rgba(0,38,22,0.2); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,38,22,0.4); }
+
+:focus-visible {
+  outline: 2px solid #D4AF37;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ═══════════════════════════════════════════════════════
+   UTILITY CLASSES
+═══════════════════════════════════════════════════════ */
+
+/* Glassmorphism nav */
+.glass {
+  background: rgba(252, 249, 242, 0.82);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+/* Dark glass card */
+.glass-dark {
+  background: rgba(14, 61, 41, 0.55);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Hero cinematic overlay */
+.hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 10, 5, 0.10) 0%,
+    rgba(0, 20, 10, 0.30) 40%,
+    rgba(0, 38, 22, 0.65) 100%
+  );
+}
+
+/* Nav underline animation */
+.nav-underline {
+  position: relative;
+}
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: currentColor;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.nav-underline:hover::after { width: 100%; }
+
+/* Button press micro */
+.btn-press:active { transform: scale(0.96); }
+
+/* Image zoom container */
+.img-zoom { overflow: hidden; }
+.img-zoom img {
+  transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.img-zoom:hover img { transform: scale(1.06); }
+
+input:focus, select:focus, textarea:focus {
+  outline: none !important;
+  box-shadow: none !important;
 }
